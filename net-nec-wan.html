@@ -30,12 +30,17 @@ details.pulldown>summary .arrow{display:inline-block;transition:transform .25s e
 details.pulldown[open]>summary .arrow{transform:rotate(180deg)}
 details.pulldown .pulldown-body{padding:4px 16px 20px}
 @media (prefers-reduced-motion:reduce){details.pulldown>summary .arrow{transition:none}}
+
+table.lamp-table{width:100%;border-collapse:collapse;background:#fffdf7;margin:14px 0;font-size:.98rem}
+table.lamp-table th,table.lamp-table td{border:1px solid #d8c9a8;padding:10px 12px;text-align:left;vertical-align:top}
+table.lamp-table th{background:#2E4A68;color:#fff}
+table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 </style>
 </head>
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:51再修正：ONUが一口の場合はプルダウンに収納（タップで開きます）</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:54再修正：小型ONUのランプ状況で見分ける表を追加（プルダウンの中）</p>
 
 <details class="pulldown">
 <summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
@@ -135,6 +140,19 @@ details.pulldown .pulldown-body{padding:4px 16px 20px}
 <p style="margin-top:0"><span class="lamp"></span><strong>正常</strong>：認証・UNI・光回線・電源、全部が緑色に点灯</p>
 <p style="margin-bottom:0"><span class="lamp o"></span><strong>異常</strong>：赤や橙色の点灯、消灯など。再起動しても戻らなければ契約先へ。</p>
 </div>
+
+<h2>小型ONUのランプ状況で見分ける</h2>
+<p>小型ONU（一口ONU）の前面ランプ4つ（認証・UNI・光回線・電源）の点き方で、どこが止まっているか見分けます。</p>
+<table class="lamp-table">
+<tr><th>ランプの状況</th><th>見分け方・まず見る所</th></tr>
+<tr><td><span class="lamp"></span>全部が緑点灯</td><td><strong>正常</strong>です。つながらない時はNEC側（ACTIVEランプ・RTスイッチ）を見てください。</td></tr>
+<tr><td><span class="lamp off"></span>電源が消灯</td><td>ONUに電気が来ていません。ACアダプタとコンセントを確認してください。</td></tr>
+<tr><td><span class="lamp o"></span>光回線が消灯・赤や橙</td><td>光回線側の異常です。細い光ファイバーは抜かず、再起動しても戻らなければ契約先へ。</td></tr>
+<tr><td><span class="lamp off"></span>認証が消灯</td><td>回線の認証ができていません。再起動の順番どおり入れ直し、戻らなければ契約先へ。</td></tr>
+<tr><td><span class="lamp off"></span>UNIが消灯</td><td>NECとつながっていません。青いケーブル（ONUのUNI → NEC背面の一番下WAN）とNECの電源を確認してください。</td></tr>
+<tr><td><span class="lamp"></span>UNIが緑で点滅</td><td>通信中です。異常ではありません。</td></tr>
+</table>
+<p>見分けの目安です。赤や橙の点灯・消灯が再起動しても戻らない場合は、契約先へ連絡してください。</p>
 </div>
 </details>
 </main>
