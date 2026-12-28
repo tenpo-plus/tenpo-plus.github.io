@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://tenpo-plus.github.io/furugiya-db/sitemap.xml
 Sitemap: https://tenpo-plus.github.io/japan-guide/sitemap.xml
 Sitemap: https://tenpo-plus.github.io/iekei-db/sitemap.xml
+Sitemap: https://tenpo-plus.github.io/sitemap.xml
