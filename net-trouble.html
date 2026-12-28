@@ -27,7 +27,7 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29更新：1口GE-PON／NECはRT（ルーターモード）</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29更新：1口GE-PON／NECはRT（ルーターモード）／一番下にONUランプの説明を追加</p>
 
 <figure>
 <img src="img/net-trouble-wiring-rt20261229.svg" width="917" height="697" alt="配線図：左の機器のLANポートからLANケーブルをNEC Aterm WG1200のWANポートへつなぎ、背面スイッチはRT・BR・CNVの下のRT（ルーターモード）に合わせる図">
@@ -55,6 +55,16 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 </div>
 
 <p>光ファイバーの細いケーブルは抜き差ししないでください。GE-PONの光回線・認証ランプが点かない場合は契約先へ。</p>
+
+<h2>一番下：ONU（GE-PON）のランプで判断</h2>
+<figure>
+<img src="img/net-trouble-onu-lamp-20261229.svg" width="588" height="510" alt="ONUが故障？ランプで判断！チェックポイント：認証・UNI・光回線・電源の4つのランプが緑色に点灯なら正常、赤や橙点灯・消灯などは異常">
+<figcaption>絵の見方：左のONUのランプ（認証・UNI・光回線・電源）を見ます。</figcaption>
+</figure>
+<div class="box">
+<p style="margin-top:0"><span class="lamp"></span><strong>正常</strong>：認証・UNI・光回線・電源、4つ全部が緑色に点灯</p>
+<p style="margin-bottom:0"><span class="lamp o"></span><strong>異常</strong>：赤や橙色の点灯、消灯など。再起動しても戻らなければ契約先へ。</p>
+</div>
 </main>
 </body>
 </html>
