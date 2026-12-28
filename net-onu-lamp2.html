@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>店舗ネットのトラブルシューティング｜一口ONU（GE-PON）・NEC WG1200（ルーターモード）</title>
+<meta name="description" content="NTT 一口ONU（GE-PON、UNIは1つだけ）と、ルーターモードのNEC Aterm WG1200のつなぎ方と再起動の順番。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
+<style>
+body{margin:0;background:#fff8ec;color:#2b2b2b;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.8}
+main{width:min(760px,100%);margin:0 auto;padding:28px 18px 56px;box-sizing:border-box}
+h1{font-size:1.5rem;line-height:1.45;margin:0 0 16px}
+h2{margin:32px 0 8px;padding-left:12px;border-left:6px solid #2E4A68;line-height:1.4}
+figure{margin:16px 0;background:#fff;border:1px dashed #C9A86A;border-radius:16px;padding:14px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
+.box{background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;padding:16px 20px;margin:14px 0}
+.big{font-size:1.08rem;font-weight:800}
+.lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999;background:#35b558}
+.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}
+
+details.pulldown{background:#fffdf7;border:2px solid #2E4A68;border-radius:16px;margin:18px 0;overflow:hidden}
+details.pulldown>summary{cursor:pointer;list-style:none;background:#2E4A68;color:#fff;font-weight:800;font-size:1.12rem;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.pulldown>summary::-webkit-details-marker{display:none}
+details.pulldown>summary .arrow{display:inline-block;transition:transform .25s ease;font-size:1.1rem}
+details.pulldown[open]>summary .arrow{transform:rotate(180deg)}
+details.pulldown .pulldown-body{padding:4px 16px 20px}
+@media (prefers-reduced-motion:reduce){details.pulldown>summary .arrow{transition:none}}
+
+table.lamp-table{width:100%;border-collapse:collapse;background:#fffdf7;margin:14px 0;font-size:.98rem}
+table.lamp-table th,table.lamp-table td{border:1px solid #d8c9a8;padding:10px 12px;text-align:left;vertical-align:top}
+table.lamp-table th{background:#2E4A68;color:#fff}
+table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+<h1>店舗ネットのトラブルシューティング</h1>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:57再修正：小型ONUは違うプルダウンに分けました</p>
+
+<details class="pulldown">
+<summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
+<div class="pulldown-body">
+
+<figure>
+<img src="img/net-trouble-onu-1port-photo-20261229.svg" width="900" height="675" alt="一口ONU（GE-PON）の背面写真。UNIポートは1つだけで、青いLANケーブルが挿さっている。下の白い細いケーブルはLINE（光ファイバー）">
+<figcaption>一口ONUはこれです（背面）。<strong>UNIは1つだけ</strong>で、青いLANケーブルが挿さっています。下の白い細いケーブルはLINE（光ファイバー）なので抜かないでください。</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 720 980" width="720" height="980" role="img" aria-label="一口ONUからNEC WG1200へ：ONUのUNIは1つだけ。青いケーブルはNEC背面の一番下のWANポートへ。上の3つはLANポート。切替スイッチはRTルーターモード" style="width:100%;height:auto;display:block;background:#fffdf7">
+<text x="360" y="42" text-anchor="middle" font-size="36" font-weight="800" fill="#2E4A68">① 一口ONU（GE-PON）</text>
+<rect x="235" y="60" width="250" height="190" rx="24" fill="#23272b"/>
+<g font-size="25" fill="#fff">
+<text x="268" y="112">認証</text><circle cx="340" cy="103" r="10" fill="#35b558"/>
+<text x="268" y="152">UNI</text><circle cx="340" cy="143" r="10" fill="#35b558"/>
+<text x="268" y="192">光回線</text><circle cx="340" cy="183" r="10" fill="#35b558"/>
+<text x="268" y="232">電源</text><circle cx="340" cy="223" r="10" fill="#35b558"/>
+</g>
+<rect x="392" y="128" width="70" height="58" rx="8" fill="#fff" stroke="#7db3e8" stroke-width="6"/>
+<path d="M406 128 V156 M424 128 V156 M442 128 V156" stroke="#7db3e8" stroke-width="5"/>
+<rect x="412" y="164" width="30" height="22" fill="#2f7fd0"/>
+<text x="427" y="222" text-anchor="middle" font-size="27" font-weight="800" fill="#ffe9a8">UNI 1つだけ</text>
+<!-- 青いLANケーブル：ONU UNI → NEC 一番下のWAN -->
+<path d="M427 250 V272 H646 V746 H554" fill="none" stroke="#2f7fd0" stroke-width="12"/>
+<text x="682" y="560" font-size="28" font-weight="800" fill="#2f7fd0" transform="rotate(90 682 560)" text-anchor="middle">青いケーブル UNI ─▶ 一番下のWAN</text>
+<text x="360" y="300" text-anchor="middle" font-size="36" font-weight="800" fill="#2E4A68">② NEC WG1200（背面）</text>
+<!-- NEC本体（背面・縦型） -->
+<path d="M470 330 Q470 318 492 314 L548 300 Q574 296 574 330 L574 880 Q574 918 536 918 L508 918 Q470 918 470 880 Z" fill="#23272b"/>
+<!-- らくらくスタートボタン -->
+<circle cx="522" cy="362" r="15" fill="#fff" stroke="#999" stroke-width="4"/>
+<text x="452" y="356" text-anchor="end" font-size="27" fill="#2b2b2b">らくらくスタートボタン</text>
+<path d="M458 362 H500" stroke="#888" stroke-width="3"/>
+<!-- RT/BR/CNV切替スイッチ：RT -->
+<rect x="502" y="402" width="42" height="64" rx="8" fill="#fff"/>
+<rect x="506" y="434" width="34" height="28" fill="#d6336c"/>
+<text x="452" y="420" text-anchor="end" font-size="27" font-weight="800" fill="#d6336c">切替スイッチはRT</text>
+<text x="452" y="456" text-anchor="end" font-size="25" fill="#2b2b2b">（ルーターモード）</text>
+<path d="M458 434 H496" stroke="#888" stroke-width="3"/>
+<text x="556" y="420" font-size="19" fill="#fff">CNV</text>
+<text x="556" y="442" font-size="19" fill="#fff">BR</text>
+<text x="556" y="464" font-size="19" font-weight="800" fill="#ffe9a8">RT</text>
+<!-- ポート群：LAN3つ＋WAN一番下 -->
+<rect x="488" y="492" width="68" height="300" rx="8" fill="#e8e8e8"/>
+<g fill="#fff" stroke="#999" stroke-width="3">
+<rect x="500" y="508" width="44" height="52" rx="5"/>
+<rect x="500" y="578" width="44" height="52" rx="5"/>
+<rect x="500" y="648" width="44" height="52" rx="5"/>
+</g>
+<path d="M510 508 V532 M522 508 V532 M534 508 V532 M510 578 V602 M522 578 V602 M534 578 V602 M510 648 V672 M522 648 V672 M534 648 V672" stroke="#bbb" stroke-width="4"/>
+<text x="452" y="592" text-anchor="end" font-size="28" font-weight="700" fill="#2b2b2b">上の3つはLAN</text>
+<text x="452" y="628" text-anchor="end" font-size="24" fill="#2b2b2b">（ETHERNETポート）</text>
+<path d="M458 604 H494" stroke="#888" stroke-width="3"/>
+<!-- WAN：一番下、青ケーブルが挿さる -->
+<rect x="496" y="716" width="52" height="60" rx="5" fill="#fff" stroke="#2f7fd0" stroke-width="7"/>
+<path d="M508 716 V742 M522 716 V742 M536 716 V742" stroke="#7db3e8" stroke-width="4"/>
+<rect x="506" y="752" width="32" height="24" fill="#2f7fd0"/>
+<text x="452" y="738" text-anchor="end" font-size="30" font-weight="800" fill="#2f7fd0">一番下がWAN</text>
+<text x="452" y="774" text-anchor="end" font-size="24" fill="#2b2b2b">（ブロードバンド接続）</text>
+<!-- ACアダプタ -->
+<circle cx="522" cy="852" r="17" fill="#111" stroke="#888" stroke-width="4"/>
+<circle cx="522" cy="852" r="6" fill="#666"/>
+<text x="452" y="860" text-anchor="end" font-size="27" fill="#2b2b2b">ACアダプタ</text>
+<path d="M458 852 H500" stroke="#888" stroke-width="3"/>
+<text x="360" y="962" text-anchor="middle" font-size="28" fill="#2b2b2b">Wi-Fiでスマホ・PC・POSへ</text>
+</svg>
+<figcaption>参考画像どおり、NECの背面は上から<strong>らくらくスタートボタン → 切替スイッチ（RT）→ LANポート3つ → 一番下がWANポート → ACアダプタ</strong>です。一口ONUの青いケーブルは、NECの<strong>一番下のWAN</strong>に挿します（上のLANではありません）。</figcaption>
+</figure>
+
+<h2>つなぎ方（この2台だけ）</h2>
+<div class="box">
+<p class="big" style="margin-top:0">① NTT 一口ONU（GE-PON）「UNI」─▶ NEC WG1200 背面の<strong>一番下「WAN」</strong>（上の3つはLAN）</p>
+<p style="margin-bottom:0">② NECの背面スイッチは<strong>RT（ルーターモード）</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
+</div>
+
+<h2>正常のサイン</h2>
+<div class="box">
+<p style="margin-top:0"><span class="lamp"></span><strong>一口ONU（GE-PON）</strong>：光回線・認証・UNI・電源が緑点灯</p>
+<p style="margin-bottom:0"><span class="lamp"></span><strong>NEC WG1200</strong>：ACTIVE緑点灯（RT・ルーターモードの正常サイン）</p>
+</div>
+
+<h2>再起動の順番</h2>
+<div class="box">
+<p style="margin-top:0"><strong>切る：</strong>NEC → 一口ONU</p>
+<p style="margin-bottom:0"><strong>入れる：</strong>一口ONU →（数分待つ）→ NEC → POS・決済端末</p>
+</div>
+
+<p>光ファイバーの細いケーブルは抜き差ししないでください。一口ONUの光回線・認証ランプが点かない場合は契約先へ。</p>
+
+<h2>一番下：一口ONU（GE-PON）のランプで判断</h2>
+<figure>
+<img src="img/net-trouble-onu-lamp-20261229.svg" width="588" height="510" alt="ONUが故障？ランプで判断！チェックポイント：認証・UNI・光回線・電源のランプが緑色に点灯なら正常、赤や橙点灯・消灯などは異常">
+<figcaption>絵の見方：左の一口ONUのランプ（認証・UNI・光回線・電源）を見ます。UNIポートは1つだけです。</figcaption>
+</figure>
+<div class="box">
+<p style="margin-top:0"><span class="lamp"></span><strong>正常</strong>：認証・UNI・光回線・電源、全部が緑色に点灯</p>
+<p style="margin-bottom:0"><span class="lamp o"></span><strong>異常</strong>：赤や橙色の点灯、消灯など。再起動しても戻らなければ契約先へ。</p>
+</div>
+
+</div>
+</details>
+
+<details class="pulldown">
+<summary><span>小型ONUのランプ状況で見分ける</span><span class="arrow" aria-hidden="true">▼</span></summary>
+<div class="pulldown-body">
+<p>小型ONU（一口ONU）の前面ランプ4つ（認証・UNI・光回線・電源）の点き方で、どこが止まっているか見分けます。</p>
+<table class="lamp-table">
+<tr><th>ランプの状況</th><th>見分け方・まず見る所</th></tr>
+<tr><td><span class="lamp"></span>全部が緑点灯</td><td><strong>正常</strong>です。つながらない時はNEC側（ACTIVEランプ・RTスイッチ）を見てください。</td></tr>
+<tr><td><span class="lamp off"></span>電源が消灯</td><td>ONUに電気が来ていません。ACアダプタとコンセントを確認してください。</td></tr>
+<tr><td><span class="lamp o"></span>光回線が消灯・赤や橙</td><td>光回線側の異常です。細い光ファイバーは抜かず、再起動しても戻らなければ契約先へ。</td></tr>
+<tr><td><span class="lamp off"></span>認証が消灯</td><td>回線の認証ができていません。再起動の順番どおり入れ直し、戻らなければ契約先へ。</td></tr>
+<tr><td><span class="lamp off"></span>UNIが消灯</td><td>NECとつながっていません。青いケーブル（ONUのUNI → NEC背面の一番下WAN）とNECの電源を確認してください。</td></tr>
+<tr><td><span class="lamp"></span>UNIが緑で点滅</td><td>通信中です。異常ではありません。</td></tr>
+</table>
+<p>見分けの目安です。赤や橙の点灯・消灯が再起動しても戻らない場合は、契約先へ連絡してください。</p>
+</div>
+</details>
+</main>
+</body>
+</html>
