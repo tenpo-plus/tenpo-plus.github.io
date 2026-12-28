@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>店舗ネットのトラブルシューティング｜1口GE-PON・RX-600KI・NEC WG1200（ルーターモード）</title>
+<meta name="description" content="NTT 1口GE-PON、RX-600KI、ルーターモードのNEC Aterm WG1200のつなぎ方と再起動の順番。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
+<style>
+body{margin:0;background:#fff8ec;color:#2b2b2b;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.8}
+main{width:min(760px,100%);margin:0 auto;padding:28px 18px 56px;box-sizing:border-box}
+h1{font-size:1.5rem;line-height:1.45;margin:0 0 16px}
+h2{margin:32px 0 8px;padding-left:12px;border-left:6px solid #2E4A68;line-height:1.4}
+figure{margin:16px 0;background:#fff;border:1px dashed #C9A86A;border-radius:16px;padding:14px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
+.box{background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;padding:16px 20px;margin:14px 0}
+.big{font-size:1.08rem;font-weight:800}
+.lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999;background:#35b558}
+.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}
+</style>
+</head>
+<body>
+<main>
+<h1>店舗ネットのトラブルシューティング</h1>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29更新：1口GE-PON／NECはRT（ルーターモード）</p>
+
+<figure>
+<img src="img/net-trouble-wiring-rt20261229.svg" width="917" height="697" alt="配線図：左の機器のLANポートからLANケーブルをNEC Aterm WG1200のWANポートへつなぎ、背面スイッチはRT・BR・CNVの下のRT（ルーターモード）に合わせる図">
+<figcaption>絵の見方：LANケーブルはNECの<strong>WAN</strong>へ。背面スイッチは下の<strong>RT（ルーターモード）</strong>。</figcaption>
+</figure>
+
+<h2>つなぎ方（この3台）</h2>
+<div class="box">
+<p class="big" style="margin-top:0">① NTT GE-PON（1口）「UNI」─▶ RX-600KI「WAN」</p>
+<p class="big">② RX-600KI「LAN」─▶ NEC WG1200「WAN」</p>
+<p style="margin-bottom:0">③ NECの背面スイッチは<strong>RT（ルーターモード）</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
+</div>
+
+<h2>正常のサイン</h2>
+<div class="box">
+<p style="margin-top:0"><span class="lamp"></span><strong>GE-PON（1口）</strong>：光回線・認証・UNI・電源が緑点灯</p>
+<p><span class="lamp off"></span><strong>RX-600KI</strong>：アラーム消灯、ひかり電話・登録が緑点灯</p>
+<p style="margin-bottom:0"><span class="lamp"></span><strong>NEC WG1200</strong>：ACTIVE緑点灯（RT・ルーターモードの正常サイン）</p>
+</div>
+
+<h2>再起動の順番</h2>
+<div class="box">
+<p style="margin-top:0"><strong>切る：</strong>NEC → RX-600KI → GE-PON</p>
+<p style="margin-bottom:0"><strong>入れる：</strong>GE-PON →（数分待つ）→ RX-600KI →（数分待つ）→ NEC → POS・決済端末</p>
+</div>
+
+<p>光ファイバーの細いケーブルは抜き差ししないでください。GE-PONの光回線・認証ランプが点かない場合は契約先へ。</p>
+</main>
+</body>
+</html>
