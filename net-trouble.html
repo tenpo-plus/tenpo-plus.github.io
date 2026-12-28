@@ -21,7 +21,7 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 .box{background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;padding:16px 20px;margin:14px 0}
 .big{font-size:1.08rem;font-weight:800}
 .lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999;background:#35b558}
-.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}
+.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}.lamp.r{background:#e23b3b}@keyframes lampblink{50%{opacity:.25}}.lamp.blink{animation:lampblink 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.lamp.blink{animation:none}}
 
 details.pulldown{background:#fffdf7;border:2px solid #2E4A68;border-radius:16px;margin:18px 0;overflow:hidden}
 details.pulldown>summary{cursor:pointer;list-style:none;background:#2E4A68;color:#fff;font-weight:800;font-size:1.12rem;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -40,7 +40,7 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:58再修正：小型ONUのランプ見分けを参考ページに合わせて追加</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 03:02再修正：小型ONUはランプ1・ランプ2の表に修正</p>
 
 <details class="pulldown">
 <summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
@@ -147,21 +147,18 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <details class="pulldown">
 <summary><span>小型ONUのランプ状況で見分ける</span><span class="arrow" aria-hidden="true">▼</span></summary>
 <div class="pulldown-body">
-<p>小型ONU（一口ONU）の前面ランプ4つ（認証・UNI・光回線・電源）の点き方で、どこが止まっているか見分けます。</p>
+<p>小型ONUのランプは<strong>2つ</strong>です（ランプ1・ランプ2）。点き方で見分けます。</p>
+<div style="overflow-x:auto">
 <table class="lamp-table">
-<tr><th>ランプの状況</th><th>見分け方・まず見る所</th></tr>
-<tr><td><span class="lamp"></span>全部が緑点灯</td><td><strong>正常</strong>です。つながらない時はNEC側（ACTIVEランプ・RTスイッチ）を見てください。</td></tr>
-<tr><td><span class="lamp off"></span>電源が消灯</td><td>ONUに電気が来ていません。ACアダプタとコンセントを確認してください。</td></tr>
-<tr><td><span class="lamp o"></span>光回線が消灯・赤や橙</td><td>光回線側の異常です。細い光ファイバーは抜かず、再起動しても戻らなければ契約先へ。</td></tr>
-<tr><td><span class="lamp off"></span>認証が消灯</td><td>回線の認証ができていません。再起動の順番どおり入れ直し、戻らなければ契約先へ。</td></tr>
-<tr><td><span class="lamp off"></span>UNIが消灯</td><td>NECとつながっていません。青いケーブル（ONUのUNI → NEC背面の一番下WAN）とNECの電源を確認してください。</td></tr>
-<tr><td><span class="lamp"></span>UNIが緑で点滅</td><td>通信中です。異常ではありません。</td></tr>
-<tr><td><span class="lamp o"></span>光回線が橙点滅</td><td>ファームウェアをダウンロード中です。電源を抜かず、終わるまで待ってください。</td></tr>
-<tr><td><span class="lamp o"></span>光回線が橙点灯</td><td>機器の故障か準備中です。しばらく待っても変わらなければ契約先へ。</td></tr>
-<tr><td><span class="lamp o"></span>電源が赤点滅・赤点灯</td><td>赤点滅はダウンロード完了の合図、赤点灯は機器の故障の可能性があります。赤点灯のままなら契約先へ。</td></tr>
-<tr><td><span class="lamp off"></span>全部消灯</td><td>電源OFFか本体の故障です。コンセントを確認しても点かなければ契約先へ。</td></tr>
+<tr><th>状態</th><th>ランプ1</th><th>ランプ2</th><th>対処</th></tr>
+<tr><td>正常</td><td><span class="lamp"></span>緑点灯</td><td><span class="lamp"></span>緑点灯</td><td>そのままでOK</td></tr>
+<tr><td>正常（通信中）</td><td><span class="lamp"></span>緑点灯</td><td><span class="lamp blink"></span>緑点滅</td><td>通信中です。異常ではありません</td></tr>
+<tr><td>装置運用準備中</td><td><span class="lamp"></span>緑点灯</td><td><span class="lamp r"></span>赤点灯</td><td>少し待ってください。戻らなければ契約先へ</td></tr>
+<tr><td>光ケーブル未接続</td><td><span class="lamp off"></span>消灯</td><td><span class="lamp r"></span>赤点灯</td><td>光ケーブルは抜かず、契約先へ</td></tr>
+<tr><td>機器故障</td><td><span class="lamp r"></span>赤点灯</td><td><span class="lamp r"></span>赤点灯</td><td>契約先へ</td></tr>
+<tr><td>機器に電源が入っていない</td><td><span class="lamp off"></span>消灯</td><td><span class="lamp off"></span>消灯</td><td>電源・コンセントを確認</td></tr>
 </table>
-<p>見分けの目安です。赤や橙の点灯・消灯が再起動しても戻らない場合は、契約先へ連絡してください。</p>
+</div>
 </div>
 </details>
 </main>
