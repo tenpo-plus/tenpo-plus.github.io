@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>店舗ネットのトラブルシューティング｜GE-PON・RX-600KI・NEC WG1200</title>
-<meta name="description" content="NTT GE-PON、RX-600KI、NEC Aterm WG1200のつなぎ方と再起動の順番。">
+<title>店舗ネットのトラブルシューティング｜1口GE-PON・RX-600KI・NEC WG1200（ルーターモード）</title>
+<meta name="description" content="NTT 1口GE-PON、RX-600KI、ルーターモードのNEC Aterm WG1200のつなぎ方と再起動の順番。">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <style>
@@ -26,22 +26,22 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 <h1>店舗ネットのトラブルシューティング</h1>
 
 <figure>
-<img src="img/net-trouble-wiring.svg" width="917" height="697" alt="配線図：左の機器のLANポートからLANケーブルをNEC Aterm WG1200のWANポートへつなぎ、背面スイッチはRT・BR・CNVの真ん中のBRに合わせる図">
-<figcaption>絵の見方：LANケーブルはNECの<strong>WAN</strong>へ。背面スイッチは真ん中の<strong>BR</strong>。</figcaption>
+<img src="img/net-trouble-wiring.svg?v=20261229rt" width="917" height="697" alt="配線図：左の機器のLANポートからLANケーブルをNEC Aterm WG1200のWANポートへつなぎ、背面スイッチはRT・BR・CNVの下のRT（ルーターモード）に合わせる図">
+<figcaption>絵の見方：LANケーブルはNECの<strong>WAN</strong>へ。背面スイッチは下の<strong>RT（ルーターモード）</strong>。</figcaption>
 </figure>
 
 <h2>つなぎ方（この3台）</h2>
 <div class="box">
-<p class="big" style="margin-top:0">① NTT GE-PON「UNI」─▶ RX-600KI「WAN」</p>
+<p class="big" style="margin-top:0">① NTT GE-PON（1口）「UNI」─▶ RX-600KI「WAN」</p>
 <p class="big">② RX-600KI「LAN」─▶ NEC WG1200「WAN」</p>
-<p style="margin-bottom:0">③ NECの背面スイッチは<strong>BR</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
+<p style="margin-bottom:0">③ NECの背面スイッチは<strong>RT（ルーターモード）</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
 </div>
 
 <h2>正常のサイン</h2>
 <div class="box">
-<p style="margin-top:0"><span class="lamp"></span><strong>GE-PON</strong>：光回線・認証・UNI・電源が緑点灯</p>
+<p style="margin-top:0"><span class="lamp"></span><strong>GE-PON（1口）</strong>：光回線・認証・UNI・電源が緑点灯</p>
 <p><span class="lamp off"></span><strong>RX-600KI</strong>：アラーム消灯、ひかり電話・登録が緑点灯</p>
-<p style="margin-bottom:0"><span class="lamp o"></span><strong>NEC WG1200</strong>：ACTIVE橙点灯（BRの正常サイン）</p>
+<p style="margin-bottom:0"><span class="lamp"></span><strong>NEC WG1200</strong>：ACTIVE緑点灯（RT・ルーターモードの正常サイン）</p>
 </div>
 
 <h2>再起動の順番</h2>
