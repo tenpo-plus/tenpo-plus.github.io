@@ -22,12 +22,24 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 .big{font-size:1.08rem;font-weight:800}
 .lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999;background:#35b558}
 .lamp.o{background:#f39c2c}.lamp.off{background:#ddd}
+
+details.pulldown{background:#fffdf7;border:2px solid #2E4A68;border-radius:16px;margin:18px 0;overflow:hidden}
+details.pulldown>summary{cursor:pointer;list-style:none;background:#2E4A68;color:#fff;font-weight:800;font-size:1.12rem;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.pulldown>summary::-webkit-details-marker{display:none}
+details.pulldown>summary .arrow{display:inline-block;transition:transform .25s ease;font-size:1.1rem}
+details.pulldown[open]>summary .arrow{transform:rotate(180deg)}
+details.pulldown .pulldown-body{padding:4px 16px 20px}
+@media (prefers-reduced-motion:reduce){details.pulldown>summary .arrow{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:45再修正：NEC背面は参考画像どおり（一番下がWAN・上3つがLAN・スイッチはRT）</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:51再修正：ONUが一口の場合はプルダウンに収納（タップで開きます）</p>
+
+<details class="pulldown">
+<summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
+<div class="pulldown-body">
 
 <figure>
 <img src="img/net-trouble-onu-1port-photo-20261229.svg" width="900" height="675" alt="一口ONU（GE-PON）の背面写真。UNIポートは1つだけで、青いLANケーブルが挿さっている。下の白い細いケーブルはLINE（光ファイバー）">
@@ -123,6 +135,8 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 <p style="margin-top:0"><span class="lamp"></span><strong>正常</strong>：認証・UNI・光回線・電源、全部が緑色に点灯</p>
 <p style="margin-bottom:0"><span class="lamp o"></span><strong>異常</strong>：赤や橙色の点灯、消灯など。再起動しても戻らなければ契約先へ。</p>
 </div>
+</div>
+</details>
 </main>
 </body>
 </html>
