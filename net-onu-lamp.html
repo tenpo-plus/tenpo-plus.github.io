@@ -21,7 +21,7 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 .box{background:#fffdf7;border:1px dashed #C9A86A;border-radius:16px;padding:16px 20px;margin:14px 0}
 .big{font-size:1.08rem;font-weight:800}
 .lamp{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:6px;border:1px solid #999;background:#35b558}
-.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}.lamp.r{background:#e23b3b}@keyframes lampblink{50%{opacity:.25}}.lamp.blink{animation:lampblink 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.lamp.blink{animation:none}}
+.lamp.o{background:#f39c2c}.lamp.off{background:#ddd}.lamp.r{background:#e23b3b}@keyframes lampblink{50%{opacity:.25}}.lamp.blink{animation:lampblink 1s steps(1) infinite}.onu-lamp-blink{animation:lampblink 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.lamp.blink,.onu-lamp-blink{animation:none}}
 
 details.pulldown{background:#fffdf7;border:2px solid #2E4A68;border-radius:16px;margin:18px 0;overflow:hidden}
 details.pulldown>summary{cursor:pointer;list-style:none;background:#2E4A68;color:#fff;font-weight:800;font-size:1.12rem;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -40,7 +40,7 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 03:02再修正：小型ONUはランプ1・ランプ2の表に修正</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 03:04再修正：小型ONUランプの絵を追加</p>
 
 <details class="pulldown">
 <summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
@@ -148,6 +148,77 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <summary><span>小型ONUのランプ状況で見分ける</span><span class="arrow" aria-hidden="true">▼</span></summary>
 <div class="pulldown-body">
 <p>小型ONUのランプは<strong>2つ</strong>です（ランプ1・ランプ2）。点き方で見分けます。</p>
+<figure>
+<svg viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="小型ONUのランプの絵。左がランプ1、右がランプ2。正常は両方緑点灯、通信中はランプ2が緑点滅、装置運用準備中は緑と赤、光ケーブル未接続は消灯と赤、機器故障は両方赤、電源が入っていない場合は両方消灯" style="width:100%;height:auto;display:block;background:#fffdf7">
+<g>
+<text x="120" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#2E4A68">正常</text>
+<rect x="48" y="64" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="90" cy="95" r="18" fill="#35b558" stroke="#999" stroke-width="2"/>
+<circle cx="150" cy="95" r="18" fill="#35b558" stroke="#999" stroke-width="2"/>
+<text x="90" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="150" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="64" y="162" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M92 188 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="99" y="232" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+<g>
+<text x="360" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#2E4A68">正常（通信中）</text>
+<rect x="288" y="64" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="330" cy="95" r="18" fill="#35b558" stroke="#999" stroke-width="2"/>
+<circle cx="390" cy="95" r="18" fill="#35b558" stroke="#999" stroke-width="2" class="onu-lamp-blink"/>
+<text x="330" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="390" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="304" y="162" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M332 188 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="339" y="232" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+<g>
+<text x="600" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#2E4A68">装置運用準備中</text>
+<rect x="528" y="64" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="570" cy="95" r="18" fill="#35b558" stroke="#999" stroke-width="2"/>
+<circle cx="630" cy="95" r="18" fill="#e23b3b" stroke="#999" stroke-width="2"/>
+<text x="570" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="630" y="153" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="544" y="162" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M572 188 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="579" y="232" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+<g>
+<text x="120" y="318" text-anchor="middle" font-size="26" font-weight="800" fill="#2E4A68">光ケーブル未接続</text>
+<rect x="48" y="336" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="90" cy="367" r="18" fill="#e8e8e8" stroke="#999" stroke-width="2"/>
+<circle cx="150" cy="367" r="18" fill="#e23b3b" stroke="#999" stroke-width="2"/>
+<text x="90" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="150" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="64" y="434" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M92 460 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="99" y="504" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+<g>
+<text x="360" y="318" text-anchor="middle" font-size="26" font-weight="800" fill="#2E4A68">機器故障</text>
+<rect x="288" y="336" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="330" cy="367" r="18" fill="#e23b3b" stroke="#999" stroke-width="2"/>
+<circle cx="390" cy="367" r="18" fill="#e23b3b" stroke="#999" stroke-width="2"/>
+<text x="330" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="390" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="304" y="434" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M332 460 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="339" y="504" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+<g>
+<text x="600" y="318" text-anchor="middle" font-size="23" font-weight="800" fill="#2E4A68">電源が入っていない</text>
+<rect x="528" y="336" width="144" height="62" rx="12" fill="#23272b"/>
+<circle cx="570" cy="367" r="18" fill="#e8e8e8" stroke="#999" stroke-width="2"/>
+<circle cx="630" cy="367" r="18" fill="#e8e8e8" stroke="#999" stroke-width="2"/>
+<text x="570" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ1</text>
+<text x="630" y="425" text-anchor="middle" font-size="19" fill="#5b5348">ランプ2</text>
+<rect x="544" y="434" width="112" height="26" rx="5" fill="#2f6fd0"/>
+<path d="M572 460 h56 l-7 44 h-42 z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="579" y="504" width="42" height="34" fill="#fff" stroke="#bbb" stroke-width="2"/>
+</g>
+</svg>
+<figcaption>小型ONUの絵です。左が<strong>ランプ1</strong>、右が<strong>ランプ2</strong>。下の青い部分から光ケーブルが出ています。</figcaption>
+</figure>
 <div style="overflow-x:auto">
 <table class="lamp-table">
 <tr><th>状態</th><th>ランプ1</th><th>ランプ2</th><th>対処</th></tr>
