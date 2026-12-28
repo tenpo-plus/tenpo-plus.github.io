@@ -27,7 +27,7 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29更新：一口ONUの写真に修正（UNIは1つだけ）／NECはRT（ルーターモード）</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:37再修正：配線図も一口ONU（UNIは1つだけ）／NECはRT（ルーターモード）</p>
 
 <figure>
 <img src="img/net-trouble-onu-1port-photo-20261229.svg" width="900" height="675" alt="一口ONU（GE-PON）の背面写真。UNIポートは1つだけで、青いLANケーブルが挿さっている。下の白い細いケーブルはLINE（光ファイバー）">
@@ -35,8 +35,23 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 </figure>
 
 <figure>
-<img src="img/net-trouble-wiring-rt20261229.svg" width="917" height="697" alt="配線図：左の機器のLANポートからLANケーブルをNEC Aterm WG1200のWANポートへつなぎ、背面スイッチはRT・BR・CNVの下のRT（ルーターモード）に合わせる図">
-<figcaption>絵の見方：左の箱はRX-600KIです。LANケーブルはNECの<strong>WAN</strong>へ。背面スイッチは下の<strong>RT（ルーターモード）</strong>。ONUは一口（UNIは1つだけ）です。</figcaption>
+<svg viewBox="0 0 720 520" width="720" height="520" role="img" aria-label="つなぎ方：一口ONUのUNI1つからRX-600KIのWANへ、RX-600KIのLANからNEC WG1200のWANへ、NECはRTルーターモード" style="width:100%;height:auto;display:block;background:#fffdf7">
+<rect x="160" y="10" width="400" height="110" rx="18" fill="#2E4A68"/>
+<text x="360" y="55" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">① 一口ONU（GE-PON）</text>
+<text x="360" y="98" text-anchor="middle" font-size="26" fill="#ffe9a8">UNIは1つだけ</text>
+<path d="M360 120 V165" stroke="#2E4A68" stroke-width="8"/><path d="M340 150 L360 175 L380 150" fill="#2E4A68"/>
+<text x="385" y="150" font-size="24" fill="#2b2b2b">UNI ─▶ WAN</text>
+<rect x="160" y="180" width="400" height="110" rx="18" fill="#fff" stroke="#2E4A68" stroke-width="5"/>
+<text x="360" y="225" text-anchor="middle" font-size="34" font-weight="800" fill="#2E4A68">② RX-600KI</text>
+<text x="360" y="268" text-anchor="middle" font-size="26" fill="#2b2b2b">ひかり電話の箱</text>
+<path d="M360 290 V335" stroke="#2E4A68" stroke-width="8"/><path d="M340 320 L360 345 L380 320" fill="#2E4A68"/>
+<text x="385" y="320" font-size="24" fill="#2b2b2b">LAN ─▶ WAN</text>
+<rect x="160" y="350" width="400" height="110" rx="18" fill="#7a3b2e"/>
+<text x="360" y="395" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">③ NEC WG1200</text>
+<text x="360" y="438" text-anchor="middle" font-size="26" fill="#ffe9a8">RT（ルーターモード）</text>
+<text x="360" y="500" text-anchor="middle" font-size="24" fill="#2b2b2b">Wi-Fiでスマホ・PC・POSへ</text>
+</svg>
+<figcaption>配線図も一口ONUに直しました。<strong>①一口ONU（UNIは1つだけ）→ ②RX-600KI → ③NEC WG1200（RT・ルーターモード）</strong>の順です。四口の絵はありません。</figcaption>
 </figure>
 
 <h2>つなぎ方（この3台）</h2>
