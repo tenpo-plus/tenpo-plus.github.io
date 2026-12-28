@@ -40,7 +40,7 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:57再修正：小型ONUは違うプルダウンに分けました</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:58再修正：小型ONUのランプ見分けを参考ページに合わせて追加</p>
 
 <details class="pulldown">
 <summary><span>ONUが一口の場合（GE-PON・UNIは1つだけ）</span><span class="arrow" aria-hidden="true">▼</span></summary>
@@ -156,6 +156,10 @@ table.lamp-table td:first-child{white-space:nowrap;font-weight:800}
 <tr><td><span class="lamp off"></span>認証が消灯</td><td>回線の認証ができていません。再起動の順番どおり入れ直し、戻らなければ契約先へ。</td></tr>
 <tr><td><span class="lamp off"></span>UNIが消灯</td><td>NECとつながっていません。青いケーブル（ONUのUNI → NEC背面の一番下WAN）とNECの電源を確認してください。</td></tr>
 <tr><td><span class="lamp"></span>UNIが緑で点滅</td><td>通信中です。異常ではありません。</td></tr>
+<tr><td><span class="lamp o"></span>光回線が橙点滅</td><td>ファームウェアをダウンロード中です。電源を抜かず、終わるまで待ってください。</td></tr>
+<tr><td><span class="lamp o"></span>光回線が橙点灯</td><td>機器の故障か準備中です。しばらく待っても変わらなければ契約先へ。</td></tr>
+<tr><td><span class="lamp o"></span>電源が赤点滅・赤点灯</td><td>赤点滅はダウンロード完了の合図、赤点灯は機器の故障の可能性があります。赤点灯のままなら契約先へ。</td></tr>
+<tr><td><span class="lamp off"></span>全部消灯</td><td>電源OFFか本体の故障です。コンセントを確認しても点かなければ契約先へ。</td></tr>
 </table>
 <p>見分けの目安です。赤や橙の点灯・消灯が再起動しても戻らない場合は、契約先へ連絡してください。</p>
 </div>
