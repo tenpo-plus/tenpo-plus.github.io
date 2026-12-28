@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>店舗ネットのトラブルシューティング｜一口ONU（GE-PON）・RX-600KI・NEC WG1200（ルーターモード）</title>
-<meta name="description" content="NTT 一口ONU（GE-PON、UNIは1つだけ）、RX-600KI、ルーターモードのNEC Aterm WG1200のつなぎ方と再起動の順番。">
+<title>店舗ネットのトラブルシューティング｜一口ONU（GE-PON）・NEC WG1200（ルーターモード）</title>
+<meta name="description" content="NTT 一口ONU（GE-PON、UNIは1つだけ）と、ルーターモードのNEC Aterm WG1200のつなぎ方と再起動の順番。">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT1VB5WE1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BFT1VB5WE1');</script>
 <style>
@@ -27,7 +27,7 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 <body>
 <main>
 <h1>店舗ネットのトラブルシューティング</h1>
-<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:37再修正：配線図も一口ONU（UNIは1つだけ）／NECはRT（ルーターモード）</p>
+<p class="big" style="background:#2E4A68;color:#fff;border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 4px">2026-12-29 02:39再修正：赤丸の所を一口ONUの絵にしました（UNIは1つだけ）／この2台だけ</p>
 
 <figure>
 <img src="img/net-trouble-onu-1port-photo-20261229.svg" width="900" height="675" alt="一口ONU（GE-PON）の背面写真。UNIポートは1つだけで、青いLANケーブルが挿さっている。下の白い細いケーブルはLINE（光ファイバー）">
@@ -35,43 +35,58 @@ figcaption{font-size:.92rem;color:#5b5348;margin-top:10px}
 </figure>
 
 <figure>
-<svg viewBox="0 0 720 520" width="720" height="520" role="img" aria-label="つなぎ方：一口ONUのUNI1つからRX-600KIのWANへ、RX-600KIのLANからNEC WG1200のWANへ、NECはRTルーターモード" style="width:100%;height:auto;display:block;background:#fffdf7">
-<rect x="160" y="10" width="400" height="110" rx="18" fill="#2E4A68"/>
-<text x="360" y="55" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">① 一口ONU（GE-PON）</text>
-<text x="360" y="98" text-anchor="middle" font-size="26" fill="#ffe9a8">UNIは1つだけ</text>
-<path d="M360 120 V165" stroke="#2E4A68" stroke-width="8"/><path d="M340 150 L360 175 L380 150" fill="#2E4A68"/>
-<text x="385" y="150" font-size="24" fill="#2b2b2b">UNI ─▶ WAN</text>
-<rect x="160" y="180" width="400" height="110" rx="18" fill="#fff" stroke="#2E4A68" stroke-width="5"/>
-<text x="360" y="225" text-anchor="middle" font-size="34" font-weight="800" fill="#2E4A68">② RX-600KI</text>
-<text x="360" y="268" text-anchor="middle" font-size="26" fill="#2b2b2b">ひかり電話の箱</text>
-<path d="M360 290 V335" stroke="#2E4A68" stroke-width="8"/><path d="M340 320 L360 345 L380 320" fill="#2E4A68"/>
-<text x="385" y="320" font-size="24" fill="#2b2b2b">LAN ─▶ WAN</text>
-<rect x="160" y="350" width="400" height="110" rx="18" fill="#7a3b2e"/>
-<text x="360" y="395" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">③ NEC WG1200</text>
-<text x="360" y="438" text-anchor="middle" font-size="26" fill="#ffe9a8">RT（ルーターモード）</text>
-<text x="360" y="500" text-anchor="middle" font-size="24" fill="#2b2b2b">Wi-Fiでスマホ・PC・POSへ</text>
+<svg viewBox="0 0 720 640" width="720" height="640" role="img" aria-label="赤丸の所を一口ONUの絵に修正：一口ONUはUNIポートが1つだけ。そのUNIからNEC WG1200のWANへ、NECはRTルーターモード。この2台だけ" style="width:100%;height:auto;display:block;background:#fffdf7">
+<text x="360" y="44" text-anchor="middle" font-size="38" font-weight="800" fill="#2E4A68">① 一口ONU（GE-PON）</text>
+<!-- 一口ONU本体：UNIポートは1つだけ -->
+<rect x="215" y="66" width="290" height="300" rx="26" fill="#23272b"/>
+<rect x="215" y="66" width="290" height="300" rx="26" fill="none" stroke="#000" stroke-width="4"/>
+<g font-size="27" fill="#fff">
+<text x="252" y="128">認証</text><circle cx="330" cy="118" r="11" fill="#35b558"/>
+<text x="252" y="176">UNI</text><circle cx="330" cy="166" r="11" fill="#35b558"/>
+<text x="252" y="224">光回線</text><circle cx="330" cy="214" r="11" fill="#35b558"/>
+<text x="252" y="272">電源</text><circle cx="330" cy="262" r="11" fill="#35b558"/>
+</g>
+<!-- UNIポート：1つだけ -->
+<rect x="382" y="150" width="86" height="72" rx="8" fill="#fff" stroke="#7db3e8" stroke-width="6"/>
+<path d="M398 150 V186 M418 150 V186 M438 150 V186 M455 150 V186" stroke="#7db3e8" stroke-width="5"/>
+<rect x="404" y="192" width="42" height="30" fill="#2f7fd0"/>
+<text x="425" y="262" text-anchor="middle" font-size="34" font-weight="800" fill="#ffe9a8">UNI</text>
+<text x="425" y="304" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe9a8">1つだけ</text>
+<text x="360" y="348" text-anchor="middle" font-size="25" fill="#fff">下の細い線＝LINE（光）抜かない</text>
+<!-- 青いLANケーブル：UNIからNECのWANへ -->
+<path d="M360 366 V428" stroke="#2f7fd0" stroke-width="12"/>
+<path d="M336 410 L360 440 L384 410" fill="#2f7fd0"/>
+<text x="392" y="416" font-size="29" font-weight="700" fill="#2b2b2b">UNI ─▶ WAN</text>
+<!-- NEC WG1200：RTスイッチ -->
+<rect x="150" y="446" width="420" height="122" rx="20" fill="#7a3b2e"/>
+<text x="330" y="498" text-anchor="middle" font-size="38" font-weight="800" fill="#fff">② NEC WG1200</text>
+<text x="330" y="542" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe9a8">RT（ルーターモード）</text>
+<rect x="492" y="462" width="54" height="92" rx="8" fill="#fff"/>
+<text x="519" y="484" text-anchor="middle" font-size="20" fill="#2b2b2b">CNV</text>
+<text x="519" y="512" text-anchor="middle" font-size="20" fill="#2b2b2b">BR</text>
+<rect x="496" y="522" width="46" height="26" fill="#23272b"/>
+<text x="519" y="542" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">RT</text>
+<text x="360" y="616" text-anchor="middle" font-size="29" fill="#2b2b2b">Wi-Fiでスマホ・PC・POSへ</text>
 </svg>
-<figcaption>配線図も一口ONUに直しました。<strong>①一口ONU（UNIは1つだけ）→ ②RX-600KI → ③NEC WG1200（RT・ルーターモード）</strong>の順です。四口の絵はありません。</figcaption>
+<figcaption>赤丸の所を<strong>一口ONUの絵</strong>に直しました。ONUの<strong>UNIポートは1つだけ</strong>です（四口の絵はありません）。この<strong>2台だけ</strong>です：①一口ONU → ②NEC WG1200（RT・ルーターモード）。</figcaption>
 </figure>
 
-<h2>つなぎ方（この3台）</h2>
+<h2>つなぎ方（この2台だけ）</h2>
 <div class="box">
-<p class="big" style="margin-top:0">① NTT 一口ONU（GE-PON）「UNI」─▶ RX-600KI「WAN」</p>
-<p class="big">② RX-600KI「LAN」─▶ NEC WG1200「WAN」</p>
-<p style="margin-bottom:0">③ NECの背面スイッチは<strong>RT（ルーターモード）</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
+<p class="big" style="margin-top:0">① NTT 一口ONU（GE-PON）「UNI」─▶ NEC WG1200「WAN」</p>
+<p style="margin-bottom:0">② NECの背面スイッチは<strong>RT（ルーターモード）</strong>。そこからWi-Fiでスマホ・PC・POSへ。</p>
 </div>
 
 <h2>正常のサイン</h2>
 <div class="box">
 <p style="margin-top:0"><span class="lamp"></span><strong>一口ONU（GE-PON）</strong>：光回線・認証・UNI・電源が緑点灯</p>
-<p><span class="lamp off"></span><strong>RX-600KI</strong>：アラーム消灯、ひかり電話・登録が緑点灯</p>
 <p style="margin-bottom:0"><span class="lamp"></span><strong>NEC WG1200</strong>：ACTIVE緑点灯（RT・ルーターモードの正常サイン）</p>
 </div>
 
 <h2>再起動の順番</h2>
 <div class="box">
-<p style="margin-top:0"><strong>切る：</strong>NEC → RX-600KI → 一口ONU</p>
-<p style="margin-bottom:0"><strong>入れる：</strong>一口ONU →（数分待つ）→ RX-600KI →（数分待つ）→ NEC → POS・決済端末</p>
+<p style="margin-top:0"><strong>切る：</strong>NEC → 一口ONU</p>
+<p style="margin-bottom:0"><strong>入れる：</strong>一口ONU →（数分待つ）→ NEC → POS・決済端末</p>
 </div>
 
 <p>光ファイバーの細いケーブルは抜き差ししないでください。一口ONUの光回線・認証ランプが点かない場合は契約先へ。</p>
